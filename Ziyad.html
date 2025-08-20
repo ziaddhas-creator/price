@@ -59,14 +59,29 @@
             const productName = document.getElementById('productName').value;
 
             if (url1 && url2 && productName) {
-                // محاكاة البحث عن الأسعار (سيتطلب Web Scraping في الواقع)
-                document.getElementById('price1').textContent = `السعر في المتجر 1: 150 ريال`;
-                document.getElementById('price2').textContent = `السعر في المتجر 2: 160 ريال`;
+                // محاكاة البحث عن الأسعار حسب رابط المتجر واسم المنتج
+                const simulatedPrice1 = getSimulatedPrice(url1, productName);
+                const simulatedPrice2 = getSimulatedPrice(url2, productName);
 
-                // ملاحظة: يمكن استخدام تقنيات Web Scraping الفعلية هنا مثل Python أو Node.js
-                // للبحث الفعلي في صفحات المواقع الإلكترونية.
+                // عرض الأسعار المحاكاة
+                document.getElementById('price1').textContent = `السعر في المتجر 1: ${simulatedPrice1}`;
+                document.getElementById('price2').textContent = `السعر في المتجر 2: ${simulatedPrice2}`;
             } else {
                 alert("الرجاء إدخال الرابط واسم المنتج");
+            }
+        }
+
+        // محاكاة للحصول على السعر بناءً على رابط المتجر واسم المنتج
+        function getSimulatedPrice(url, productName) {
+            // محاكاة الأسعار بناءً على المتجر واسم المنتج
+            if (url.includes("nahdi") && productName.toLowerCase().includes("qv")) {
+                return "150 ريال";
+            } else if (url.includes("al-dawaa") && productName.toLowerCase().includes("qv")) {
+                return "160 ريال";
+            } else if (url.includes("lemon") && productName.toLowerCase().includes("qv")) {
+                return "145 ريال";
+            } else {
+                return "غير موجود";
             }
         }
     </script>

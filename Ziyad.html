@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بحث عن سعر المنتج</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px;
+            font-size: 16px;
+            width: 250px;
+        }
+        button {
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <h1>البحث عن سعر المنتج</h1>
+    <div>
+        <label for="url1">رابط المتجر 1:</label>
+        <input type="url" id="url1" placeholder="أدخل رابط الموقع الإلكتروني للمتجر 1" />
+    </div>
+    <div>
+        <label for="url2">رابط المتجر 2:</label>
+        <input type="url" id="url2" placeholder="أدخل رابط الموقع الإلكتروني للمتجر 2" />
+    </div>
+    <div>
+        <label for="productName">اسم المنتج:</label>
+        <input type="text" id="productName" placeholder="أدخل اسم المنتج" />
+    </div>
+    <button onclick="searchPrice()">ابحث عن السعر</button>
+
+    <div class="result" id="result">
+        <p id="price1">السعر في المتجر 1: قيد البحث...</p>
+        <p id="price2">السعر في المتجر 2: قيد البحث...</p>
+    </div>
+
+    <script>
+        function searchPrice() {
+            const url1 = document.getElementById('url1').value;
+            const url2 = document.getElementById('url2').value;
+            const productName = document.getElementById('productName').value;
+
+            if (url1 && url2 && productName) {
+                // محاكاة البحث عن الأسعار (سيتطلب Web Scraping في الواقع)
+                document.getElementById('price1').textContent = `السعر في المتجر 1: 150 ريال`;
+                document.getElementById('price2').textContent = `السعر في المتجر 2: 160 ريال`;
+
+                // ملاحظة: يمكن استخدام تقنيات Web Scraping الفعلية هنا مثل Python أو Node.js
+                // للبحث الفعلي في صفحات المواقع الإلكترونية.
+            } else {
+                alert("الرجاء إدخال الرابط واسم المنتج");
+            }
+        }
+    </script>
+</body>
+</html>
